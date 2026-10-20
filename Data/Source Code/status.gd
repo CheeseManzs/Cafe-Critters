@@ -16,6 +16,8 @@ enum EFFECTS {
 	ATK_UP,
 	DEF_UP,
 	STACK_YOUR_CHIPS,
+	PASSIVE_HOOLIQUEN,
+	PASSIVE_IGNETOR,
 }
 var X: int = 0
 var effectDone = false
@@ -32,6 +34,7 @@ var endsOnSubturn: bool		= false
 var endsOnTurn: bool		= false
 var isPositive: bool		= false
 var isNumerable: bool		= true
+var isHidden: bool			= false
 var trapped: bool			= false
 var nullifyDamage: bool		= false
 
@@ -125,6 +128,10 @@ func onCardSentToGraveyard(user: BattleMonster, card: Card):
 
 ## Triggers if any card is discarded from hand
 func onCardDiscarded(user: BattleMonster, card: Card):
+	pass
+
+## Triggers if any card activates Blackjack
+func onCardBlackjacked(user: BattleMonster, card: Card):
 	pass
 
 ## Triggers if a unit (so a Fae in this case) skips their turn

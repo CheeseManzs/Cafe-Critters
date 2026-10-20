@@ -109,4 +109,6 @@ func runActions(battleController: BattleController) -> void:
 				await EffectFlair.singleton._runFlair("Blackjack", Color.RED)
 				action.battleMonster.currentDeck.storedCards.erase(topDeck)
 				await topDeck.onBlackjack(topDeck.owner)
+				for status in action.battleMonster.statusConditions:
+					await status.onCardBlackjacked(topDeck.owner, topDeck)
 				await battleController.addToGraveyard(topDeck, action.battleMonster)

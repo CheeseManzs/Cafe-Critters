@@ -18,6 +18,7 @@ enum ROLE {
 @export var sprite: Texture
 @export var spriteScale: float = 1
 @export var heldItem: HeldItem
+@export var passive: Script
 @export var deck: Zone
 
 # variables related to what cards they have and gain access to.
@@ -51,16 +52,6 @@ static var EXPONENTIAL_SCALING: float = 0.963 #0.463
 
 static var curveCache = {}
 
-#var StatCurves: Dictionary = {
-	#"growth40": [10, 20, 30, 40, 46, 52, 58, 65, 71, 79, 86, 93, 100],
-	#"growth20": [5, 10, 15, 20, 21, 22, 24, 26, 28, 30, 33, 36, 40],
-	#"growth15": [4, 7, 12, 15, 16, 18, 19, 21, 22, 24, 26, 28, 30],
-	#"growth12": [3, 6, 9, 12, 13, 14, 16, 17, 19, 20, 22, 23, 24],
-	#"growth8": [2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18],
-	#"growthX": [100, 200, 300, 400, 500, 600, 700 ,800, 900, 1000],
-	#"growthXX": [1000, 2000, 3000, 4000, 5000, 6000, 7000 ,8000, 9000, 10000]
-#}
-
 static func statFormula(lv, base):
 	return pow((float)(lv - 1)/(float)(MAX_LEVEL - 1), EXPONENTIAL_SCALING) * (base/AVG_BASE_STAT) * (AVG_MAX_STAT - AVG_MIN_STAT) + AVG_MIN_STAT
 
@@ -73,19 +64,6 @@ static func generateStatCurve(baseStat) -> Curve:
 		statCurve.add_point(Vector2(i/float(MAX_LEVEL),stat))
 	curveCache[baseStat] = statCurve
 	return statCurve
-
-# Level costs are an array with multiple layers.
-# Layer 1: 9 entries, holds the definitions for each level.
-# Layer 2: holds how many unique ingredients are require for each level.
-# Layer 3: defines each individual ingredient. [0] is count, [1] is index of levelingItems.
-var LevelCosts = {
-	"basic": [[ [2, 0] ], [ [3, 0] ], [ [4, 0] ], [ [2, 1], [2, 0] ], [ [3, 1], [3, 0] ],\
-			 [ [4, 1], [5, 0] ], [ [2, 2], [3, 1], [3, 0] ], [ [3, 2], [4, 1], [5, 0] ],\
-			 [ [4, 2], [5, 1], [8, 0] ]],
-	"elemental": [[ [2, 0] ], [ [2, 0], [2, 1] ], [ [3, 0], [3, 1] ], [ [2, 2], [4, 1] ],\
-			 [ [3, 2], [2, 3] ], [ [4, 2], [3, 3], [3, 1] ], [ [2, 4], [5, 3], [5, 1] ], \
-			 [ [3, 4], [2, 5], [5, 3] ], [ [4, 4], [4, 5] ]],
-}
 
 func _init(p_id = 0, p_name = "null", p_sprite = null, p_deck = null, p_startingCardPool = null, 
 			p_statHealth = [1], p_statDefense = [1], p_statAttack = [1], p_statSpeed = [1],

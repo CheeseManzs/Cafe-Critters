@@ -1141,7 +1141,9 @@ func activeTurn() -> void:
 	#post reset actions
 	
 	# you can probably apply the passives as status effects here
-	#for mon in sortedMonList():
+	for mon in sortedMonList():
+		if mon.rawData.passive != null:
+			await mon.addStatusCondition(mon.rawData.passive.new())
 		#await mon.getPassive().initPassive(mon,self)
 		#await mon.getHeldItem().getPassive().initPassive(mon,self)
 	#
