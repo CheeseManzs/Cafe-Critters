@@ -107,6 +107,8 @@ func decode(decoding: String) -> Array[Monster]:
 			cardData[0] = cardData[0].replace("- ", "")
 			cardData[1] = cardData[1].replace(")","")
 			var cardName = cardData[0]
+			if cardName == "Random":
+				cardName = cardCache.pick_random().name
 			var cardCount = int(cardData[1])
 			print("getting " + cardName + " from " + line)
 			var card = getCard(getCardIDByName(cardName))
@@ -122,6 +124,8 @@ func decode(decoding: String) -> Array[Monster]:
 				var itemData = monData[1].split(" + ")
 				monData = [monData[0], itemData[0], itemData[1]]
 			var monName = monData[0]
+			if monName == "Random":
+				monName = cache.pick_random().name
 			print("mon data: ",monData[1])
 			var monLevel = int(monData[1])
 			

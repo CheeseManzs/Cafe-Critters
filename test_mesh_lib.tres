@@ -49,17 +49,9 @@ image = SubResource("Image_p3l44")
 [resource]
 item/0/name = "Dirt"
 item/0/mesh = SubResource("BoxMesh_qponc")
-item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/0/mesh_cast_shadow = 1
 item/0/shapes = [SubResource("BoxShape3D_8uus4"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
-item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/0/navigation_layers = 1
 item/0/preview = SubResource("ImageTexture_hkt5w")
 item/1/name = "Grass"
 item/1/mesh = SubResource("BoxMesh_wtt0c")
-item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/1/mesh_cast_shadow = 1
 item/1/shapes = [SubResource("BoxShape3D_y588w"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
-item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/1/navigation_layers = 1
 item/1/preview = SubResource("ImageTexture_fwcji")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dvh8p2llv8wm6"]
+[gd_scene format=3 uid="uid://dvh8p2llv8wm6"]
 
 [ext_resource type="PackedScene" uid="uid://byi5kwmyhaj0s" path="res://Prefabs/overworld_player.tscn" id="1_d1eak"]
 [ext_resource type="Script" uid="uid://dmo1ew5nacb7l" path="res://Data/Source Code/inventory.gd" id="2_b10y7"]
@@ -32,31 +32,32 @@ script = ExtResource("11_f7aoj")
 fileName = "battler"
 metadata/_custom_type_script = "uid://bs42yet42hpp2"
 
-[node name="OverworldTest" type="Node3D"]
+[node name="OverworldTest" type="Node3D" unique_id=1999684971]
 
-[node name="Player" parent="." instance=ExtResource("1_d1eak")]
+[node name="Player" parent="." unique_id=138127432 instance=ExtResource("1_d1eak")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2762, 0.502298, -0.0323763)
-defaultTeam = "Ignetor (1)
+defaultTeam = "Random (5)
 - Strike (3)
-- Quick Strike (2)"
+- Light Strike (2)
+- Random (1)"
 inventory = SubResource("Resource_larmy")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=37756542]
 transform = Transform3D(1, 0, 0, 0, 0.990748, 0.135716, 0, -0.135716, 0.990748, 0, 1.611, 3.5)
 visible = false
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1305831500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.436582, 0)
 omni_range = 1.1827
 
-[node name="NPC" parent="." instance=ExtResource("4_0u6w4")]
+[node name="NPC" parent="." unique_id=191332478 instance=ExtResource("4_0u6w4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.13814, 0.34, -2.48072)
 storedSpeech = ExtResource("4_iydnk")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=911166825]
 transform = Transform3D(1, 0, 0, 0, 0.2249, 0.974382, 0, -0.974382, 0.2249, 0, 8.40298, 0)
 
-[node name="Control UI" type="Control" parent="."]
+[node name="Control UI" type="Control" parent="." unique_id=1695814998]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,7 +67,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="DialogPanel" type="Panel" parent="Control UI"]
+[node name="DialogPanel" type="Panel" parent="Control UI" unique_id=417006610]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.6
@@ -74,7 +75,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("4_jqs3p")
 
-[node name="DialogText" type="RichTextLabel" parent="Control UI/DialogPanel"]
+[node name="DialogText" type="RichTextLabel" parent="Control UI/DialogPanel" unique_id=1744766888]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.8
@@ -100,13 +101,13 @@ Where can I get some?
 There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc."
 fit_content = true
 
-[node name="NamePanel" type="Panel" parent="Control UI/DialogPanel"]
+[node name="NamePanel" type="Panel" parent="Control UI/DialogPanel" unique_id=1819329107]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.1
 anchor_right = 0.3
 
-[node name="NameText" type="RichTextLabel" parent="Control UI/DialogPanel/NamePanel"]
+[node name="NameText" type="RichTextLabel" parent="Control UI/DialogPanel/NamePanel" unique_id=85490983]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -121,7 +122,7 @@ theme_override_font_sizes/normal_font_size = 36
 text = "Test"
 scroll_active = false
 
-[node name="DialogPortrait" type="TextureRect" parent="Control UI"]
+[node name="DialogPortrait" type="TextureRect" parent="Control UI" unique_id=275787656]
 unique_name_in_owner = true
 z_index = -1
 layout_mode = 1
@@ -134,7 +135,7 @@ texture = ExtResource("4_uaaio")
 stretch_mode = 5
 script = ExtResource("6_oxydj")
 
-[node name="DialogResponses" type="VBoxContainer" parent="Control UI"]
+[node name="DialogResponses" type="VBoxContainer" parent="Control UI" unique_id=1684040623]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -146,22 +147,22 @@ grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("8_p6pse")
 
-[node name="InventoryUI" parent="." instance=ExtResource("6_1vjsm")]
+[node name="InventoryUI" parent="." unique_id=1626335269 instance=ExtResource("6_1vjsm")]
 unique_name_in_owner = true
 
-[node name="NPC2" parent="." instance=ExtResource("4_0u6w4")]
+[node name="NPC2" parent="." unique_id=271870889 instance=ExtResource("4_0u6w4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.58006, 0.34, 0)
 storedSpeech = ExtResource("8_2up65")
 
-[node name="NPC4" parent="." instance=ExtResource("4_0u6w4")]
+[node name="NPC4" parent="." unique_id=946786116 instance=ExtResource("4_0u6w4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4861, 0.34, -1.0156)
 storedSpeech = SubResource("Resource_fka8p")
 
-[node name="NPC3" parent="." instance=ExtResource("4_0u6w4")]
+[node name="NPC3" parent="." unique_id=1540726334 instance=ExtResource("4_0u6w4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.74304, 0.34, -0.020349)
 storedSpeech = SubResource("Resource_76uc8")
 
-[node name="Menu UI" type="Control" parent="." node_paths=PackedStringArray("menus")]
+[node name="Menu UI" type="Control" parent="." unique_id=714279353 node_paths=PackedStringArray("menus")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -172,7 +173,7 @@ mouse_filter = 2
 script = ExtResource("15_f7aoj")
 menus = [NodePath("menu_panel"), NodePath("DeckEditUI"), NodePath("../InventoryUI")]
 
-[node name="menu_panel" type="Panel" parent="Menu UI"]
+[node name="menu_panel" type="Panel" parent="Menu UI" unique_id=1514587693]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 3
@@ -185,7 +186,7 @@ offset_right = 546.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="VFlowContainer" type="VBoxContainer" parent="Menu UI/menu_panel"]
+[node name="VFlowContainer" type="VBoxContainer" parent="Menu UI/menu_panel" unique_id=1281475563]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
@@ -195,21 +196,21 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(546, 0)
 
-[node name="Button" type="Button" parent="Menu UI/menu_panel/VFlowContainer"]
+[node name="Button" type="Button" parent="Menu UI/menu_panel/VFlowContainer" unique_id=1305580576]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
 text = "Team"
 
-[node name="Button2" type="Button" parent="Menu UI/menu_panel/VFlowContainer"]
+[node name="Button2" type="Button" parent="Menu UI/menu_panel/VFlowContainer" unique_id=421422847]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
 text = "Drinks"
 
-[node name="Button3" type="Button" parent="Menu UI/menu_panel/VFlowContainer"]
+[node name="Button3" type="Button" parent="Menu UI/menu_panel/VFlowContainer" unique_id=771962327]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
@@ -217,7 +218,7 @@ theme_override_font_sizes/font_size = 48
 disabled = true
 text = "Menu"
 
-[node name="Button4" type="Button" parent="Menu UI/menu_panel/VFlowContainer"]
+[node name="Button4" type="Button" parent="Menu UI/menu_panel/VFlowContainer" unique_id=2105222861]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
@@ -225,13 +226,13 @@ theme_override_font_sizes/font_size = 48
 disabled = true
 text = "Menu"
 
-[node name="DeckEditUI" parent="Menu UI" instance=ExtResource("16_fka8p")]
+[node name="DeckEditUI" parent="Menu UI" unique_id=360554527 instance=ExtResource("16_fka8p")]
 layout_mode = 1
 offset_top = -1080.0
 offset_bottom = -1080.0
 sceneShiftingMode = false
 
-[node name="GridMap" type="GridMap" parent="."]
+[node name="GridMap" type="GridMap" parent="." unique_id=781782111]
 mesh_library = ExtResource("16_h6v4y")
 cell_size = Vector3(1, 1, 1)
 data = {
